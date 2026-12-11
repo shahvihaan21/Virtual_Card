@@ -62,7 +62,7 @@
   .qr-image { display:block; width:100%; max-width:148px; aspect-ratio:1; object-fit:cover; padding:0; border:0; border-radius:12px; background:transparent; box-shadow:none; clip-path:inset(1.2% round 12px); }
   .qr-label { display:block; color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; text-align:center; }
   .topline { display:flex; justify-content:space-between; align-items:center; }
-  .identity-qr { display:none; position:absolute; top:23.5%; right:8%; width:clamp(64px, 21%, 84px); height:auto; aspect-ratio:1; object-fit:contain; border-radius:8px; border:0; box-shadow:0 0 18px rgba(87,230,245,.12); z-index:2; }
+  .identity-qr { display:none; position:absolute; top:23.5%; right:8%; width:clamp(64px, 21%, 92px); height:auto; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:7px; border:0; box-shadow:0 0 12px rgba(87,230,245,.10); z-index:2; image-rendering:auto; }
   .identity-label { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   .identity-scan-label { display:none; color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   .micro { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
@@ -101,7 +101,7 @@
   <section class="stage" aria-label="Interactive two-sided digital visiting card">
     <div class="card-wrap" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip visiting card">
       <article class="card-face front">
-        <div class="topline"><span class="identity-label">01 / Identity</span><span class="identity-scan-label">Scan to connect</span><img class="identity-qr" src="./identity-qr.jpg" alt="Personal QR code"></div>
+        <div class="topline"><span class="identity-label">01 / Identity</span><span class="identity-scan-label">Scan to connect</span><img class="identity-qr" src="./identity-qr.svg" alt="Personal QR code" width="1000" height="1000" decoding="sync"></div>
         <div>
           <h1 class="name">Vihaan Shah</h1>
           <div class="role">Business &amp; Technology Student</div>
