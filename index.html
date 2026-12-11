@@ -62,9 +62,9 @@
   .qr-image { display:block; width:100%; max-width:148px; aspect-ratio:1; object-fit:cover; padding:0; border:0; border-radius:12px; background:transparent; box-shadow:none; clip-path:inset(1.2% round 12px); }
   .qr-label { display:block; color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; text-align:center; }
   .topline { display:flex; justify-content:space-between; align-items:center; }
-  .identity-qr { display:block; width:42px; height:44px; object-fit:cover; border-radius:8px; border:1px solid rgba(87,230,245,.32); box-shadow:0 0 18px rgba(87,230,245,.12); }\n  .monogram { width:34px; height:34px; display:grid; place-items:center; border-radius:11px;
-    border:1px solid rgba(87,230,245,.55); color:var(--cyan); font-size:12px; font-weight:800;
-    box-shadow:0 0 22px rgba(87,230,245,.13); }
+  .identity-qr { display:none; width:42px; height:44px; object-fit:cover; border-radius:8px; border:1px solid rgba(87,230,245,.32); box-shadow:0 0 18px rgba(87,230,245,.12); }
+  .identity-label { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
+  .identity-scan-label { display:none; color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   .micro { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   .name { margin:0; font-size:clamp(25px,6vw,34px); letter-spacing:-.045em; font-weight:650; }
   .role { margin-top:8px; color:#9ba9bf; font-size:12px; letter-spacing:.07em; }
@@ -79,6 +79,11 @@
   .hint { margin-top:26px; color:#7f8ba2; font-size:11px; letter-spacing:.04em; }
   .hint span { color:#c5d5e5; }
   .instruction { margin-top:44px; color:#59677f; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
+  @media (max-width:600px) {
+    .identity-label { display:none; }
+    .identity-qr { display:block; }
+    .identity-scan-label { display:block; }
+  }
   @media (max-width:420px) {
     main { padding:20px 19px; }
     .front,.back { padding:23px; }
@@ -97,7 +102,7 @@
   <section class="stage" aria-label="Interactive two-sided digital visiting card">
     <div class="card-wrap" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip visiting card">
       <article class="card-face front">
-        <div class="topline"><img class="identity-qr" src="./identity-qr.jpg" alt="Personal QR code"><div class="micro">Scan to connect</div></div>
+        <div class="topline"><span class="identity-label">01 / Identity</span><img class="identity-qr" src="./identity-qr.jpg" alt="Personal QR code"><span class="identity-scan-label">Scan to connect</span></div>
         <div>
           <h1 class="name">Vihaan Shah</h1>
           <div class="role">Business &amp; Technology Student</div>
@@ -118,7 +123,7 @@
           </div>
         </div>
       </article>
-    </a>
+    </div>
   </section>
   <div class="hint"><span>Tap or swipe</span> to flip the card</div>
 </main>
@@ -126,6 +131,7 @@
   const card = document.getElementById('card');
   let startX = 0;
   let startY = 0;
+  let pointerActive = false;
   let suppressClick = false;
 
   function setFlipped(flipped) {
@@ -139,6 +145,7 @@
   card.addEventListener('click', event => {
     if (suppressClick) {
       event.preventDefault();
+      event.stopPropagation();
       suppressClick = false;
       return;
     }
@@ -152,37 +159,28 @@
     }
   });
 
-  document.addEventListener('touchstart', event => {
-    const touch = event.changedTouches[0];
-    startX = touch.clientX;
-    startY = touch.clientY;
-  }, { passive: true });
+  card.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    pointerActive = true;
+    suppressClick = false;
+    startX = event.clientX;
+    startY = event.clientY;
+  });
 
-  document.addEventListener('touchend', event => {
-    const touch = event.changedTouches[0];
-    const deltaX = touch.clientX - startX;
-    const deltaY = touch.clientY - startY;
+  card.addEventListener('pointerup', event => {
+    if (!pointerActive) return;
+    pointerActive = false;
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
     const horizontalSwipe = Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25;
     if (!horizontalSwipe) return;
+    setFlipped(!card.classList.contains('flipped'));
+    suppressClick = true;
+  });
 
-    const startedOnRight = startX >= window.innerWidth * 0.55;
-    const startedOnLeft = startX <= window.innerWidth * 0.45;
-    if (deltaX < 0 && startedOnRight) {
-      setFlipped(true);
-      suppressClick = true;
-    } else if (deltaX > 0 && startedOnLeft) {
-      setFlipped(false);
-      suppressClick = true;
-    }
-  }, { passive: true });
-
-  document.addEventListener('click', event => {
-    if (suppressClick && event.target.closest('#card')) {
-      event.preventDefault();
-      event.stopPropagation();
-      suppressClick = false;
-    }
-  }, true);
+  card.addEventListener('pointercancel', () => {
+    pointerActive = false;
+  });
 </script>
 </body>
 </html>
