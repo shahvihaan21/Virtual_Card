@@ -62,7 +62,7 @@
   .qr-image { display:block; width:100%; max-width:148px; aspect-ratio:1; object-fit:cover; padding:0; border:0; border-radius:12px; background:transparent; box-shadow:none; clip-path:inset(1.2% round 12px); }
   .qr-label { display:block; color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; text-align:center; }
   .topline { display:flex; justify-content:space-between; align-items:center; }
-  .monogram { width:34px; height:34px; display:grid; place-items:center; border-radius:11px;
+  .identity-qr { display:block; width:42px; height:44px; object-fit:cover; border-radius:8px; border:1px solid rgba(87,230,245,.32); box-shadow:0 0 18px rgba(87,230,245,.12); }\n  .monogram { width:34px; height:34px; display:grid; place-items:center; border-radius:11px;
     border:1px solid rgba(87,230,245,.55); color:var(--cyan); font-size:12px; font-weight:800;
     box-shadow:0 0 22px rgba(87,230,245,.13); }
   .micro { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
@@ -95,9 +95,9 @@
 <main>
   <div class="eyebrow">Personal identity · digital card</div>
   <section class="stage" aria-label="Interactive two-sided digital visiting card">
-    <a class="card-wrap" id="card" href="https://www.linkedin.com/in/vk-shah-6947863a5" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
+    <div class="card-wrap" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip visiting card">
       <article class="card-face front">
-        <div class="topline"><div class="monogram">VS</div><div class="micro">01 / Identity</div></div>
+        <div class="topline"><img class="identity-qr" src="./identity-qr.jpg" alt="Personal QR code"><div class="micro">Scan to connect</div></div>
         <div>
           <h1 class="name">Vihaan Shah</h1>
           <div class="role">Business &amp; Technology Student</div>
@@ -120,7 +120,7 @@
       </article>
     </a>
   </section>
-  <div class="hint"><span>Swipe left</span> from the right side to turn the card · Tap to open LinkedIn</div>
+  <div class="hint"><span>Tap or swipe</span> to flip the card</div>
 </main>
 <script>
   const card = document.getElementById('card');
@@ -130,10 +130,27 @@
 
   function setFlipped(flipped) {
     card.classList.toggle('flipped', flipped);
+    card.setAttribute('aria-pressed', String(flipped));
     card.setAttribute('aria-label', flipped
-      ? 'Back of card. Tap to open LinkedIn.'
-      : 'Front of card. Tap to open LinkedIn.');
+      ? 'Back of visiting card. Activate to show front.'
+      : 'Front of visiting card. Activate to show back.');
   }
+
+  card.addEventListener('click', event => {
+    if (suppressClick) {
+      event.preventDefault();
+      suppressClick = false;
+      return;
+    }
+    setFlipped(!card.classList.contains('flipped'));
+  });
+
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setFlipped(!card.classList.contains('flipped'));
+    }
+  });
 
   document.addEventListener('touchstart', event => {
     const touch = event.changedTouches[0];
@@ -159,9 +176,10 @@
     }
   }, { passive: true });
 
-  card.addEventListener('click', event => {
-    if (suppressClick) {
+  document.addEventListener('click', event => {
+    if (suppressClick && event.target.closest('#card')) {
       event.preventDefault();
+      event.stopPropagation();
       suppressClick = false;
     }
   }, true);
