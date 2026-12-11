@@ -81,8 +81,8 @@
   .instruction { margin-top:44px; color:#59677f; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   @media (max-width:600px) {
     .identity-label { display:none; }
-    .identity-qr { display:block; }
-    .identity-scan-label { display:block; }
+    .identity-qr { display:block; margin-left:auto; }
+    .identity-scan-label { display:none; }
   }
   @media (max-width:420px) {
     main { padding:20px 19px; }
@@ -102,7 +102,7 @@
   <section class="stage" aria-label="Interactive two-sided digital visiting card">
     <div class="card-wrap" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip visiting card">
       <article class="card-face front">
-        <div class="topline"><span class="identity-label">01 / Identity</span><img class="identity-qr" src="./identity-qr.jpg" alt="Personal QR code"><span class="identity-scan-label">Scan to connect</span></div>
+        <div class="topline"><span class="identity-label">01 / Identity</span><span class="identity-scan-label">Scan to connect</span><img class="identity-qr" src="./identity-qr.jpg" alt="Personal QR code"></div>
         <div>
           <h1 class="name">Vihaan Shah</h1>
           <div class="role">Business &amp; Technology Student</div>
