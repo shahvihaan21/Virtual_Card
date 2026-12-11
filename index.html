@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b16">
-<title>Digital Card — Visual Prototype</title>
+<title>Vihaan Shah — Digital Visiting Card</title>
 <style>
   :root {
     color-scheme: dark;
@@ -72,6 +72,7 @@
     border:1px solid rgba(87,230,245,.24); box-shadow:0 0 35px rgba(87,230,245,.12), inset 0 0 30px rgba(87,230,245,.08); }
   .orb::before,.orb::after { content:""; position:absolute; border:1px solid rgba(155,124,255,.25); border-radius:50%; inset:12px; }
   .orb::after { inset:25px; border-color:rgba(87,230,245,.3); }
+  .back-title { position:relative; z-index:1; margin:0 0 12px; color:#f4f8ff; font-size:clamp(21px,5.5vw,27px); letter-spacing:-.04em; }
   .back-copy { position:relative; z-index:1; color:#d5deeb; font-size:clamp(14px, 3.8vw, 16px); line-height:1.75; letter-spacing:.005em; max-width:290px; text-wrap:pretty; }
   .hint { margin-top:26px; color:#7f8ba2; font-size:11px; letter-spacing:.04em; }
   .hint span { color:#c5d5e5; }
@@ -94,17 +95,17 @@
   <section class="stage" aria-label="Interactive two-sided digital visiting card">
     <a class="card-wrap" id="card" href="https://www.linkedin.com/in/vk-shah-6947863a5" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
       <article class="card-face front">
-        <div class="topline"><div class="monogram">VC</div><div class="micro">01 / Identity</div></div>
+        <div class="topline"><div class="monogram">VS</div><div class="micro">01 / Identity</div></div>
         <div>
-          <h1 class="name">Your Name</h1>
-          <div class="role">Your title · Your field</div>
+          <h1 class="name">Vihaan Shah</h1>
+          <div class="role">Business &amp; Technology Student</div>
           <div class="accent-line"></div>
         </div>
-        <div class="bottomline"><div class="placeholder">A digital first impression</div><div class="micro">EST. 2026</div></div>
+        <div class="bottomline"><div class="placeholder">Professional profile</div><div class="micro">EST. 2026</div></div>
         <div class="orb"></div>
       </article>
       <article class="card-face back" aria-label="About">
-        <p class="back-copy">Management student drawn to technology, data, and investing. I enjoy exploring new ideas, building practical projects, and solving real-world problems by doing.</p>
+        <div><h2 class="back-title">Let’s connect.</h2><p class="back-copy">Management student drawn to technology, data, and investing. I enjoy exploring new ideas, building practical projects, and solving real-world problems by doing.</p></div>
       </article>
     </a>
   </section>
