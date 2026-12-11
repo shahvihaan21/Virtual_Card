@@ -56,7 +56,11 @@
     transform:translateX(-75%); animation: sheen 7s ease-in-out infinite; }
   @keyframes sheen { 0%,55% { transform:translateX(-75%); } 85%,100% { transform:translateX(75%); } }
   .front { padding:28px 30px; display:flex; flex-direction:column; justify-content:space-between; }
-  .back { transform:rotateY(180deg); padding:27px 30px; display:flex; align-items:flex-start; justify-content:center; }
+  .back { transform:rotateY(180deg); padding:18px 22px; display:flex; align-items:center; justify-content:center; }
+  .qr-grid { position:relative; z-index:1; width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:14px; }
+  .qr-item { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; text-align:center; }
+  .qr-image { display:block; width:clamp(76px,24vw,108px); aspect-ratio:1; object-fit:contain; padding:7px; border-radius:11px; background:#fff; box-shadow:0 5px 24px rgba(0,0,0,.25), 0 0 18px rgba(87,230,245,.10); }
+  .qr-label { color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; }
   .topline { display:flex; justify-content:space-between; align-items:center; }
   .monogram { width:34px; height:34px; display:grid; place-items:center; border-radius:11px;
     border:1px solid rgba(87,230,245,.55); color:var(--cyan); font-size:12px; font-weight:800;
@@ -104,8 +108,17 @@
         <div class="bottomline"><div class="placeholder">Professional profile</div><div class="micro">EST. 2026</div></div>
         <div class="orb"></div>
       </article>
-      <article class="card-face back" aria-label="About">
-        <div><h2 class="back-title">Let’s connect.</h2><p class="back-copy">Management student drawn to technology, data, and investing. I enjoy exploring new ideas, building practical projects, and solving real-world problems by doing.</p><p class="back-copy" style="margin-top:12px;color:#9ba9bf;font-size:13px;">Have a question or want to collaborate? Connect with me on LinkedIn.</p></div>
+      <article class="card-face back" aria-label="Scan to connect">
+        <div class="qr-grid">
+          <div class="qr-item">
+            <img class="qr-image" src="./Linkedin.jpg" alt="LinkedIn QR code">
+            <div class="qr-label">Connect on LinkedIn</div>
+          </div>
+          <div class="qr-item">
+            <img class="qr-image" src="./Whatsapp.jpg" alt="WhatsApp QR code">
+            <div class="qr-label">Chat on WhatsApp</div>
+          </div>
+        </div>
       </article>
     </a>
   </section>
