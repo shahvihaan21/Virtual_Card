@@ -62,9 +62,14 @@
   .qr-image { display:block; width:100%; max-width:148px; aspect-ratio:1; object-fit:cover; padding:0; border:0; border-radius:12px; background:transparent; box-shadow:none; clip-path:inset(1.2% round 12px); }
   .qr-label { display:block; color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; text-align:center; }
   .topline { display:flex; justify-content:space-between; align-items:center; }
-  .identity-qr { display:none; position:absolute; top:23.5%; right:8%; width:clamp(64px, 21%, 92px); height:auto; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:7px; border:0; box-shadow:0 0 12px rgba(87,230,245,.10); z-index:2; image-rendering:auto; }
+  .links-button { display:none; position:absolute; top:50%; right:8%; transform:translateY(-50%); z-index:3;
+    padding:10px 15px; border:1px solid rgba(87,230,245,.55); border-radius:999px;
+    color:#eafaff; background:linear-gradient(135deg,rgba(37,112,133,.42),rgba(75,57,126,.48));
+    box-shadow:0 0 20px rgba(87,230,245,.13), inset 0 1px rgba(255,255,255,.12);
+    font:700 10px/1 Inter,ui-sans-serif,system-ui,sans-serif; letter-spacing:.08em; text-decoration:none;
+    white-space:nowrap; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .links-button:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
   .identity-label { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
-  .identity-scan-label { display:none; color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   .micro { color:#8292aa; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   .name { margin:0; font-size:clamp(25px,6vw,34px); letter-spacing:-.045em; font-weight:650; }
   .role { margin-top:8px; color:#9ba9bf; font-size:12px; letter-spacing:.07em; }
@@ -80,8 +85,7 @@
   .hint span { color:#c5d5e5; }
   .instruction { margin-top:44px; color:#59677f; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
   @media (max-width:600px) {
-    .identity-qr { display:block; }
-    .identity-scan-label { display:none; }
+    .links-button { display:inline-flex; align-items:center; justify-content:center; }
   }
   @media (max-width:420px) {
     main { padding:20px 19px; }
@@ -101,7 +105,7 @@
   <section class="stage" aria-label="Interactive two-sided digital visiting card">
     <div class="card-wrap" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip visiting card">
       <article class="card-face front">
-        <div class="topline"><span class="identity-label">01 / Identity</span><span class="identity-scan-label">Scan to connect</span><img class="identity-qr" src="./identity-qr.svg" alt="Personal QR code" width="1000" height="1000" decoding="sync"></div>
+        <div class="topline"><span class="identity-label">01 / Identity</span><a class="links-button" href="https://linktree-replica.shahvihaan39.workers.dev/mobile/" target="_blank" rel="noopener noreferrer" aria-label="Open my links">My Links <span aria-hidden="true">↗</span></a></div>
         <div>
           <h1 class="name">Vihaan Shah</h1>
           <div class="role">Business &amp; Technology Student</div>
@@ -142,6 +146,7 @@
   }
 
   card.addEventListener('click', event => {
+    if (event.target.closest('.links-button')) return;
     if (suppressClick) {
       event.preventDefault();
       event.stopPropagation();
