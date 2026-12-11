@@ -59,8 +59,8 @@
   .back { transform:rotateY(180deg); padding:18px 22px; display:flex; align-items:center; justify-content:center; }
   .qr-grid { position:relative; z-index:1; width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:14px; }
   .qr-item { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; text-align:center; }
-  .qr-image { display:block; width:clamp(76px,24vw,108px); aspect-ratio:1; object-fit:contain; padding:7px; border-radius:11px; background:#fff; box-shadow:0 5px 24px rgba(0,0,0,.25), 0 0 18px rgba(87,230,245,.10); }
-  .qr-label { color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; }
+  .qr-image { display:block; width:100%; max-width:148px; aspect-ratio:1; object-fit:contain; padding:7px; border-radius:11px; background:#fff; box-shadow:0 5px 24px rgba(0,0,0,.25), 0 0 18px rgba(87,230,245,.10); }
+  .qr-label { display:block; color:#f4f8ff; font-size:clamp(10px,2.8vw,12px); line-height:1.25; font-weight:800; letter-spacing:.035em; text-align:center; }
   .topline { display:flex; justify-content:space-between; align-items:center; }
   .monogram { width:34px; height:34px; display:grid; place-items:center; border-radius:11px;
     border:1px solid rgba(87,230,245,.55); color:var(--cyan); font-size:12px; font-weight:800;
@@ -76,8 +76,6 @@
     border:1px solid rgba(87,230,245,.24); box-shadow:0 0 35px rgba(87,230,245,.12), inset 0 0 30px rgba(87,230,245,.08); }
   .orb::before,.orb::after { content:""; position:absolute; border:1px solid rgba(155,124,255,.25); border-radius:50%; inset:12px; }
   .orb::after { inset:25px; border-color:rgba(87,230,245,.3); }
-  .back-title { position:relative; z-index:1; margin:0 0 12px; color:#f4f8ff; font-size:clamp(21px,5.5vw,27px); letter-spacing:-.04em; }
-  .back-copy { position:relative; z-index:1; color:#d5deeb; font-size:clamp(14px, 3.8vw, 16px); line-height:1.75; letter-spacing:.005em; max-width:290px; text-wrap:pretty; }
   .hint { margin-top:26px; color:#7f8ba2; font-size:11px; letter-spacing:.04em; }
   .hint span { color:#c5d5e5; }
   .instruction { margin-top:44px; color:#59677f; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
@@ -112,11 +110,11 @@
         <div class="qr-grid">
           <div class="qr-item">
             <img class="qr-image" src="./Linkedin.jpg" alt="LinkedIn QR code">
-            <div class="qr-label">Connect on LinkedIn</div>
+            <strong class="qr-label">Connect on LinkedIn</strong>
           </div>
           <div class="qr-item">
             <img class="qr-image" src="./Whatsapp.jpg" alt="WhatsApp QR code">
-            <div class="qr-label">Chat on WhatsApp</div>
+            <strong class="qr-label">Chat on WhatsApp</strong>
           </div>
         </div>
       </article>
