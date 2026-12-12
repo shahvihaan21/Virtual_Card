@@ -50,9 +50,9 @@
   .stage { perspective:1400px; width:100%; margin:auto; touch-action:pan-y;
     animation: glass-materialise 900ms cubic-bezier(.2,.75,.18,1) both; }
   @keyframes glass-materialise {
-    0% { opacity:0; filter:blur(13px); transform:translateY(15px) scale(.965); }
-    65% { opacity:1; filter:blur(1px); transform:translateY(-2px) scale(1.008); }
-    100% { opacity:1; filter:blur(0); transform:translateY(0) scale(1); }
+    0% { transform:translateY(15px) scale(.965); }
+    65% { transform:translateY(-2px) scale(1.008); }
+    100% { transform:translateY(0) scale(1); }
   }
   .card-wrap { display:block; position:relative; width:100%; aspect-ratio:1.586 / 1; cursor:pointer; color:inherit; text-decoration:none;
     transform-style:preserve-3d; transition:transform .95s cubic-bezier(.2,.75,.18,1); -webkit-tap-highlight-color:transparent; touch-action:pan-y; }
@@ -144,6 +144,30 @@
 </main>
 <script>
   const card = document.getElementById('card');
+  let startX = 0;
+  let startY = 0;
+  let pointerActive = false;
+  let suppressClick = false;
+
+  function setFlipped(flipped) {
+    card.classList.toggle('flipped', flipped);
+    card.setAttribute('aria-pressed', String(flipped));
+    card.setAttribute('aria-label', flipped
+      ? 'Back of visiting card. Activate to show front.'
+      : 'Front of visiting card. Activate to show back.');
+  }
+
+  card.addEventListener('click', event => {
+    if (event.target.closest('.links-button')) return;
+    if (suppressClick) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+      return;
+    }
+    setFlipped(!card.classList.contains('flipped'));
+  });
+
   card.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
